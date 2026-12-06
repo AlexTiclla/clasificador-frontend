@@ -15,7 +15,7 @@ export class ApiError extends Error {
   constructor(message, status) { super(message); this.status = status }
 }
 
-const FIELD = { nombre: 'Nombre', email: 'Correo', mensaje: 'Mensaje', text: 'Mensaje', password: 'Contraseña', area_id: 'Área', cargo: 'Cargo', descripcion: 'Descripción' }
+const FIELD = { nombre: 'Nombre', email: 'Correo', mensaje: 'Mensaje', text: 'Mensaje', password: 'Contraseña', area_id: 'Área', empleado_id: 'Empleado', cargo: 'Cargo', descripcion: 'Descripción', codigo_ticket: 'Código de ticket', accion: 'Acción', nota: 'Nota interna' }
 
 function friendly(detail) {
   if (typeof detail === 'string') return detail
