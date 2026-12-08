@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { notifyChange, request } from '../../api.js'
 import { Empty, ErrorBox, Icon, Loading, PageHeader, STATE_NAMES, StateBadge, dateTime, integer, percent, useResource } from '../../components/ui.jsx'
 
@@ -19,6 +19,7 @@ function eventText(e) {
 }
 
 function TicketDetail({ id, areas, onClose, onChanged }) {
+  const navigate = useNavigate()
   const { data: t, error, loading, reload, setData } = useResource(() => request(`/admin/tickets/${id}`), [id])
   const [employees, setEmployees] = useState([])
   const [busy, setBusy] = useState(false)
@@ -48,6 +49,11 @@ function TicketDetail({ id, areas, onClose, onChanged }) {
       <div className="kv"><span>Recibido</span><span>{dateTime(t.creado_en)}</span></div>
       <blockquote className="ticket-message">{t.mensaje}</blockquote>
       {t.requiere_revision && <div className="alert warning">Requiere revisión manual: {t.motivo_revision || 'sin motivo registrado'}.</div>}
+      {!closed && <div className="drawer-agent-cta">
+        <button type="button" className="secondary-button small" onClick={() => navigate(`/admin/agente?ticket=${encodeURIComponent(t.codigo)}`)}>
+          <Icon name="spark" size={14}/> Analizar con agente
+        </button>
+      </div>}
 
       <h4>Sugerencia del modelo</h4>
       {t.etiqueta_predicha ? <>

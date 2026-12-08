@@ -10,10 +10,11 @@ const NAV = [
   { to: '/admin/areas', label: 'Áreas', icon: 'layers' },
   { to: '/admin/empleados', label: 'Empleados', icon: 'users' },
   { section: 'MODELO' },
+  { to: '/admin/agente', label: 'Agente IA', icon: 'spark' },
   { to: '/admin/modelo', label: 'Métricas del modelo', icon: 'chart' },
   { to: '/admin/laboratorio', label: 'Laboratorio NLP', icon: 'flask' },
 ]
-const TITLES = { '/admin': 'Dashboard', '/admin/tickets': 'Tickets', '/admin/notificaciones': 'Notificaciones', '/admin/areas': 'Áreas', '/admin/empleados': 'Empleados', '/admin/modelo': 'Métricas del modelo', '/admin/laboratorio': 'Laboratorio NLP' }
+const TITLES = { '/admin': 'Dashboard', '/admin/tickets': 'Tickets', '/admin/notificaciones': 'Notificaciones', '/admin/areas': 'Áreas', '/admin/empleados': 'Empleados', '/admin/agente': 'Agente IA', '/admin/modelo': 'Métricas del modelo', '/admin/laboratorio': 'Laboratorio NLP' }
 
 export default function Layout() {
   const location = useLocation()

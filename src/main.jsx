@@ -13,6 +13,7 @@ import Areas from './pages/admin/Areas.jsx'
 import Empleados from './pages/admin/Empleados.jsx'
 import Modelo from './pages/admin/Modelo.jsx'
 import Laboratorio from './pages/admin/Laboratorio.jsx'
+import Agente from './pages/admin/Agente.jsx'
 
 function App() {
   return <BrowserRouter>
@@ -28,6 +29,7 @@ function App() {
         <Route path="empleados" element={<Empleados/>}/>
         <Route path="modelo" element={<Modelo/>}/>
         <Route path="laboratorio" element={<Laboratorio/>}/>
+        <Route path="agente" element={<Agente/>}/>
       </Route>
       <Route path="*" element={<Navigate to="/soporte" replace/>}/>
     </Routes>
